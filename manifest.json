@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Speed Control",
+  "version": "1.0.0",
+  "description": "Control YouTube video playback speed with a slider, presets, and keyboard shortcuts. Per-tab speed memory.",
+  "author": "Your Name",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Speed Control",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "speed-up": {
+      "suggested_key": {
+        "default": "Alt+Up",
+        "mac": "Alt+Up"
+      },
+      "description": "Increase playback speed by 0.25×"
+    },
+    "speed-down": {
+      "suggested_key": {
+        "default": "Alt+Down",
+        "mac": "Alt+Down"
+      },
+      "description": "Decrease playback speed by 0.25×"
+    },
+    "speed-reset": {
+      "suggested_key": {
+        "default": "Alt+0",
+        "mac": "Alt+0"
+      },
+      "description": "Reset playback speed to 1×"
+    }
+  }
+}

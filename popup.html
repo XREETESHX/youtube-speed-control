@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="popup.css">
+<title>YouTube Speed Control</title>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">🎬 Speed Control</div>
+    <div class="badge" id="speedBadge">1.00×</div>
+  </header>
+
+  <main class="main">
+
+    <!-- Not on YouTube -->
+    <div class="not-youtube" id="notYoutube" style="display:none;">
+      <div class="message-icon">📺</div>
+      <p class="message-title">No YouTube video detected</p>
+      <p class="message-sub">Open a YouTube video to control its speed.</p>
+    </div>
+
+    <!-- Main controls -->
+    <div class="controls" id="controls" style="display:none;">
+
+      <!-- Current speed display -->
+      <div class="current-speed">
+        <span class="speed-value" id="speedValue">1.00</span>
+        <span class="speed-unit">×</span>
+      </div>
+
+      <!-- Slider -->
+      <div class="slider-wrap">
+        <input
+          type="range"
+          id="speedSlider"
+          min="0.25"
+          max="4"
+          step="0.25"
+          value="1"
+          class="slider"
+        >
+        <div class="slider-labels">
+          <span>0.25×</span>
+          <span>1×</span>
+          <span>4×</span>
+        </div>
+      </div>
+
+      <!-- Presets -->
+      <div class="presets">
+        <button class="preset-btn" data-speed="0.25">0.25×</button>
+        <button class="preset-btn" data-speed="0.5">0.5×</button>
+        <button class="preset-btn" data-speed="0.75">0.75×</button>
+        <button class="preset-btn active" data-speed="1">1×</button>
+        <button class="preset-btn" data-speed="1.25">1.25×</button>
+        <button class="preset-btn" data-speed="1.5">1.5×</button>
+        <button class="preset-btn" data-speed="1.75">1.75×</button>
+        <button class="preset-btn" data-speed="2">2×</button>
+        <button class="preset-btn" data-speed="3">3×</button>
+        <button class="preset-btn" data-speed="4">4×</button>
+      </div>
+
+      <!-- Fine-tune buttons -->
+      <div class="fine-tune">
+        <button class="fine-btn" id="decrement" title="Decrease by 0.25×">−</button>
+        <button class="fine-btn" id="reset" title="Reset to 1×">Reset</button>
+        <button class="fine-btn" id="increment" title="Increase by 0.25×">+</button>
+      </div>
+
+      <!-- Options -->
+      <div class="options">
+        <label class="toggle-row">
+          <span>Remember speed per tab</span>
+          <input type="checkbox" id="rememberToggle" class="toggle-input">
+          <span class="toggle-switch"></span>
+        </label>
+        <label class="toggle-row">
+          <span>Show on-screen indicator</span>
+          <input type="checkbox" id="indicatorToggle" class="toggle-input">
+          <span class="toggle-switch"></span>
+        </label>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <span class="footer-hint">
+      <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd> to adjust
+    </span>
+    <button class="link-btn" id="openShortcuts">Shortcuts →</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
